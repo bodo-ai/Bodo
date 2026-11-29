@@ -5,8 +5,6 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from bodo.io.iceberg.catalog.snowflake import SnowflakeCatalog
-
 
 @pytest.mark.parametrize(
     "namespace, schema_name",
@@ -18,6 +16,8 @@ from bodo.io.iceberg.catalog.snowflake import SnowflakeCatalog
     ],
 )
 def test_list_tables_scoped_to_schema(namespace, schema_name):
+    from bodo.io.iceberg.catalog.snowflake import SnowflakeCatalog
+
     connection = MagicMock()
     cursor = connection.cursor.return_value.__enter__.return_value
     requested = {
