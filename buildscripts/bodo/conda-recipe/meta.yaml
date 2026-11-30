@@ -89,6 +89,7 @@ requirements:
 
   run:
     - python
+    - packaging
     - {{ pin_compatible('numpy') }}
     - pandas >=2.2
     - fsspec >=2021.09

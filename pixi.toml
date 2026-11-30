@@ -215,6 +215,7 @@ fsspec = ">=2021.09"
 requests = "*"
 cloudpickle = ">=3.0"
 psutil = "*"
+packaging = "*"
 # Core Java Deps
 openjdk = "=17"
 py4j = "==0.10.9.9"
