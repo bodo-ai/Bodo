@@ -18,7 +18,7 @@ import uuid
 import warnings
 from copy import deepcopy
 
-import cloudpickle
+import numba.cloudpickle as numba_cloudpickle  # noqa TID253
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -433,7 +433,7 @@ def exec_func_handler(
 
     # Receive function arguments
     pickled_args = spawner_intercomm.bcast(None, 0)
-    args_and_meta, kwargs_and_meta = cloudpickle.loads(pickled_args)
+    args_and_meta, kwargs_and_meta = numba_cloudpickle.loads(pickled_args)
     debug_worker_msg(
         logger, "Received replicated and meta args and kwargs from spawner"
     )
@@ -457,7 +457,7 @@ def exec_func_handler(
     func = None
     is_dispatcher = False
     try:
-        func = cloudpickle.loads(pickled_func)
+        func = numba_cloudpickle.loads(pickled_func)
         is_dispatcher = type(func).__name__ == "CPUDispatcher"
     except Exception as e:
         logger.error(f"Exception while trying to receive code: {e}")

@@ -1,8 +1,8 @@
 import fractions
 import random
 
-import cloudpickle
 import numba  # noqa TID253
+import numba.cloudpickle as numba_cloudpickle  # noqa TID253
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -90,8 +90,8 @@ def test_dict_pickle(memory_leak_check):
     d["A"] = 1
     d["B"] = 3
 
-    pickled = cloudpickle.dumps(d)
-    unpickled = cloudpickle.loads(pickled)
+    pickled = numba_cloudpickle.dumps(d)
+    unpickled = numba_cloudpickle.loads(pickled)
     assert d == unpickled
     assert d._numba_type_ == unpickled._numba_type_
 
