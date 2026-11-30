@@ -522,6 +522,10 @@ class BodoDataFrame(pd.DataFrame, BodoLazyWrapper):
         # https://github.com/pandas-dev/pandas/blob/c5457f61d92b9428a56c619a6c420b122a41a347/pandas/io/iceberg.py#L98
         # See Bodo JIT implementation of streaming writes to Iceberg:
         # https://github.com/bodo-ai/Bodo/blob/142678b2fe7217d80e233d201061debae2d47c13/bodo/io/iceberg/stream_iceberg_write.py#L535
+        from bodo.io.iceberg.common import verify_pyiceberg_installed
+
+        verify_pyiceberg_installed()
+
         import pyiceberg.catalog
         import pyiceberg.partitioning
         import pyiceberg.table.sorting

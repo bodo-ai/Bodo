@@ -40,6 +40,10 @@ def build_iceberg_read_plan(
     """Create an Iceberg read plan for the given table and return the plan, an empty
     dataframe with the correct schema and the arrow schema
     """
+    from bodo.io.iceberg.common import verify_pyiceberg_installed
+
+    verify_pyiceberg_installed()
+
     import pyiceberg.catalog
     import pyiceberg.expressions
     import pyiceberg.table
