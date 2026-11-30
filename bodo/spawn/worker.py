@@ -18,7 +18,6 @@ import uuid
 import warnings
 from copy import deepcopy
 
-import cloudpickle
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -27,6 +26,7 @@ from pandas.core.arrays.arrow import ArrowExtensionArray
 from pandas.core.base import ExtensionArray
 
 import bodo
+import bodo.spawn.cloudpickle as bodo_cloudpickle
 from bodo.spawn.spawner import BodoSQLContextMetadata, env_var_prefix
 from bodo.spawn.utils import (
     ArgMetadata,
@@ -433,7 +433,7 @@ def exec_func_handler(
 
     # Receive function arguments
     pickled_args = spawner_intercomm.bcast(None, 0)
-    args_and_meta, kwargs_and_meta = cloudpickle.loads(pickled_args)
+    args_and_meta, kwargs_and_meta = bodo_cloudpickle.loads(pickled_args)
     debug_worker_msg(
         logger, "Received replicated and meta args and kwargs from spawner"
     )
@@ -457,7 +457,7 @@ def exec_func_handler(
     func = None
     is_dispatcher = False
     try:
-        func = cloudpickle.loads(pickled_func)
+        func = bodo_cloudpickle.loads(pickled_func)
         is_dispatcher = type(func).__name__ == "CPUDispatcher"
     except Exception as e:
         logger.error(f"Exception while trying to receive code: {e}")

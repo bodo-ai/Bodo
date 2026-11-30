@@ -1,7 +1,6 @@
 import fractions
 import random
 
-import cloudpickle
 import numba  # noqa TID253
 import numpy as np
 import pandas as pd
@@ -10,6 +9,7 @@ import pytest
 from numba.core import types  # noqa TID253
 
 import bodo
+import bodo.spawn.cloudpickle as bodo_cloudpickle
 from bodo.tests.utils import (
     check_func,
     count_array_OneDs,
@@ -90,8 +90,8 @@ def test_dict_pickle(memory_leak_check):
     d["A"] = 1
     d["B"] = 3
 
-    pickled = cloudpickle.dumps(d)
-    unpickled = cloudpickle.loads(pickled)
+    pickled = bodo_cloudpickle.dumps(d)
+    unpickled = bodo_cloudpickle.loads(pickled)
     assert d == unpickled
     assert d._numba_type_ == unpickled._numba_type_
 
