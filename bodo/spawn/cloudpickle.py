@@ -33,7 +33,11 @@ class BodoPickler(cloudpickle.CloudPickler):
 
 
 def dumps(obj, protocol=None, buffer_callback=None):
-    """Serialize an object while preserving code object filenames."""
+    """Serialize an object while preserving code object filenames.
+
+    Copied from:
+    https://github.com/tomMoral/cloudpickle/blob/66db929a4b75ec0fb712f3d0d6f1ea78fbe28307/cloudpickle/cloudpickle.py#L1536
+    """
     with io.BytesIO() as file:
         BodoPickler(
             file,
