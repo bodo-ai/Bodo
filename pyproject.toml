@@ -37,6 +37,7 @@ classifiers = [
 ]
 
 dependencies = [
+    "packaging",
     "pyarrow>=26.0,<26.1",
     "numba>=0.62,<0.69",
     "pandas>=2.2",

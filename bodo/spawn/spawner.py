@@ -17,13 +17,13 @@ import time
 import typing as pt
 from collections import deque
 
-import cloudpickle
 import pandas as pd
 import psutil
 from mpi4py import MPI
 from pandas.core.arrays.arrow.array import ArrowExtensionArray
 
 import bodo
+import bodo.spawn.cloudpickle as bodo_cloudpickle
 import bodo.user_logging
 from bodo.spawn.utils import (
     ArgMetadata,
@@ -361,7 +361,7 @@ class Spawner:
         )
 
         # Send function
-        pickled_func = cloudpickle.dumps(func_to_execute)
+        pickled_func = bodo_cloudpickle.dumps(func_to_execute)
         self.worker_intercomm.bcast(pickled_func, root=self.bcast_root)
         debug_msg(self.logger, "submit_func_to_workers - wait for results")
 
@@ -748,7 +748,7 @@ class Spawner:
 
         # Using cloudpickle for arguments since there could be functions.
         # See bodo/tests/test_series_part2.py::test_series_map_func_cases1
-        pickled_args = cloudpickle.dumps((args_to_send, kwargs_to_send))
+        pickled_args = bodo_cloudpickle.dumps((args_to_send, kwargs_to_send))
         self.worker_intercomm.bcast(pickled_args, root=self.bcast_root)
         if is_dispatcher:
             func_to_execute.decorator_args["distributed"] = set(
