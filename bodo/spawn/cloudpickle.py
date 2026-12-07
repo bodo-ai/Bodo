@@ -9,7 +9,6 @@ import io
 import types
 
 import cloudpickle
-from cloudpickle import loads as loads
 
 _original_code_reduce = cloudpickle.CloudPickler.dispatch_table[types.CodeType]
 
